@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OTHILA 64 // BARE-METAL HYBRID ISA — AGGREGAT 4 - CHILE</title>
+  <meta name="description" content="A 64-bit hybrid programming language and deterministic ISA bridging scalar silicon, tensor cores, and quantum coprocessors (CPU + Tensor + QPU)." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="hazard-bar"></div>
+
+<header>
+  <div class="container nav">
+    <div class="brand"><span class="brand-rune">ᛟ</span> OTHILA 64 // SYS</div>
+    <nav class="nav-links">
+      <a href="#architecture">[01_ARCH]</a>
+      <a href="#toolchain">[02_HIPATIA]</a>
+      <a href="#benchmarks">[03_LOCKSTEP]</a>
+      <a href="#docs">[04_SPECS]</a>
+      <a href="https://github.io">[ADD-ONS]</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <div class="sys-status">SYS.STATUS: ONLINE // SILICON + QUANTUM FABRIC // AGGREGAT 4 - CHILE</div>
+      <h1>OTHILA <span>64</span> &amp; HIPATIA SUITE</h1>
+      <p class="lead">
+        A 64-bit hybrid programming language and deterministic ISA bridging scalar silicon, systolic tensor arrays, and multi-substrate quantum coprocessors (CPU + Tensor + QPU) for next-generation heterogeneous computing.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com">&gt; ACCESS SOURCE REPOSITORY</a>
+        <a class="btn btn-secondary" href="https://github.io">&gt; LAUNCH ADD-ONS PORTAL</a>
+        <a class="btn btn-secondary" href="#quickstart">&gt; EXECUTE QUICKSTART</a>
+      </div>
+      <div class="banner-frame">
+        <img src="banner_othila64.png" alt="Othila 64 — 64-Bit Hybrid ISA (CPU + Tensor + QPU)" />
+        <div class="banner-caption">
+          <span>UNIT: OTHILA-64-CORE // HARDENED SILICON &amp; OPTICAL QPU</span>
+          <span>BUS: 1024-BIT REGISTERED NOC</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="architecture">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-code">// MODULE 01 — HARDWARE TOPOLOGY</div>
+        <h2>AUTOPOIETIC SILICON &amp; QUANTUM FABRIC</h2>
+        <p class="section-sub">
+          Zero runtime interpreters. Zero bloated OS layers. Mathematical, geometric, biological, and quantum instructions compile directly into deterministic 64-bit machine words and synthesizable RTL hardware bricks.
+        </p>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-tag">[NODE_01] ASYMMETRIC CLUSTERS</div>
+          <h3>4-Cluster Compute Grid</h3>
+          <p>Clusters C0–C2 drive scalar, CORDIC geometric, and 64×64 systolic tensor arrays. Cluster 3 enforces hardware MMU isolation and continuous proprioception.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">[NODE_02] TRANSPORT LAYER</div>
+          <h3>1024-Bit Ring NoC</h3>
+          <p>Deadlock-free bidirectional ring bus (4×256-bit lanes, 128-byte deterministic frames) connecting classical silicon directly to the quantum bridge.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">[NODE_03] QUANTUM HAL</div>
+          <h3>Multi-Substrate .qprf</h3>
+          <p>Descriptive hardware profiles decouple source logic from physical QPU substrates (Rubidium tweezers, Photonic, Cryogenic) enforcing T1/T2 coherence budgets.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">[NODE_04] COLD BOOT</div>
+          <h3>Topology Crystallization</h3>
+          <p>Single-cycle BIOS_BRICK_MASK discovery seals an immutable RO_TOPOLOGY table in Scratchpad SRAM, eliminating runtime hardware polling.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="toolchain">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-code">// MODULE 02 — BARE-METAL COMPILERS</div>
+        <h2>HIPATIA #![NO_STD] TOOLCHAIN</h2>
+        <p class="section-sub">
+          Engineered in pure #![no_std] Rust with zero dynamic heap allocation, built for direct kernel embedding and cycle-exact determinism.
+        </p>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>EXECUTABLE</th>
+            <th>TARGET FORMAT</th>
+            <th>SYSTEM FUNCTION</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>hipatia-64</code></td>
+            <td><code>.oth</code></td>
+            <td>High-level compiler with automatic 2 MiB SRAM layout, operator fusion (<code>sys.fused</code>), strict scalar typing, and QPU loop coherence checks.</td>
+          </tr>
+          <tr>
+            <td><code>hipatia-asm</code></td>
+            <td><code>.hisa</code> &rarr; <code>.himg</code></td>
+            <td>Deterministic 64-bit assembler and Circuit-Flow visual syntax compiler with algebraic reordering.</td>
+          </tr>
+          <tr>
+            <td><code>hipatia-brick</code></td>
+            <td><code>.v</code> / <code>.vh</code></td>
+            <td>RTL silicon linker wiring pre-verified hardware bricks into synthesizable Verilog-2005 with zero latches.</td>
+          </tr>
+          <tr>
+            <td><code>hipatia-lsp</code></td>
+            <td>JSON-RPC / STDIO</td>
+            <td>Real-time language server providing multi-diagnostics, source-map hover (<code>;@oth</code>), and completion.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="benchmarks">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-code">// MODULE 03 — TELEMETRY &amp; VERIFICATION</div>
+        <h2>BIT-EXACT LOCKSTEP: RUST VM VS. VERILOG RTL</h2>
+        <p class="section-sub">
+          Validated cycle-by-cycle across the #![no_std] Rust reference VM, Icarus Verilog lockstep testbenches, and Yosys gate synthesis.
+        </p>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <div class="metric-val">31 / 31</div>
+          <div class="metric-label">Workspace Rust #![no_std] Tests</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">6 / 6 PASS</div>
+          <div class="metric-label">Bit-Exact RTL vs. VM Lockstep</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">0 LATCHES</div>
+          <div class="metric-label">Clean Yosys Silicon Synthesis</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">236 CYCLES</div>
+          <div class="metric-label">2-Layer .i4 Neural Net + NoC TX</div>
+        </div>
+      </div>
+
+      <div class="sec-code" id="quickstart">// TERMINAL EXECUTION SEQUENCE</div>
+      <pre><code>$ cd asm &amp;&amp; cargo test --release --workspace
+$ cargo run --release -p hipatia-64 -- check ../tests/neural_net_c0.oth
+$ cargo run --release -p hipatia-64 -- run ../tests/neural_net_c0.oth --trace</code></pre>
+    </div>
+  </section>
+
+  <section id="docs">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-code">// MODULE 04 — TECHNICAL ARCHIVES</div>
+        <h2>ARCHITECTURE SPECIFICATIONS</h2>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-tag">[DOC_01]</div>
+          <h3><a href="https://github.com">01_arquitectura.md</a></h3>
+          <p>4-cluster topology, 2 MiB Scratchpad SRAM layout, and autonomous proprioception model.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">[DOC_02]</div>
+          <h3><a href="https://github.com">02_opcodes_y_bits.md</a></h3>
+          <p>Complete 64-bit opcode encoding (0x00..0x3D), packed dtypes, and .himg container layout.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">[DOC_03]</div>
+          <h3><a href="https://github.com">03_gramatica_ebnf.md</a></h3>
+          <p>Formal LL(1) grammar definition and Circuit-Flow algebraic fusion rules.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">[DOC_04]</div>
+          <h3><a href="https://github.com">04_guia_othila64.md</a></h3>
+          <p>Programmer manual for .oth, .hisa, .qprf profiles, and Hipatia CLI/LSP.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:1rem;">
+    <div>OTHILA 64 &amp; HIPATIA SUITE // AUTHOR: <strong>AGGREGAT 4 - CHILE</strong></div>
+    <div>LICENSE: MIT // <a href="https://github.io">ADD-ONS PORTAL</a></div>
+  </div>
+</footer>
+
+<div class="hazard-bar"></div>
+
+</body>
+</html>
