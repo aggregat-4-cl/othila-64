@@ -1,0 +1,10 @@
+# Nodo QPU superconductor criogénico de red fija.
+name=qpu_cryogenic
+substrate=cryogenic
+mobility=fixed_lattice
+COHERENCE_NS=50000
+GATE_NS=20
+READOUT_NS=40
+TOPO_NS=300
+MAX_QUBITS=8
+NATIVE=RX,RY,RZ,H,CNOT,CZ,PHASE

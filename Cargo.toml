@@ -1,0 +1,17 @@
+[workspace]
+members = [
+    "asm/holle-isa-core",
+    "asm/holle-cli",
+    "asm/hipatia-64",
+    "asm/hipatia-asm",
+    "asm/hipatia-brick",
+    "asm/hipatia-lsp",
+]
+resolver = "2"
+
+[profile.test]
+opt-level = 1
+
+[workspace.package]
+authors = ["Aggregat 4 - Chile"]
+license = "MIT"

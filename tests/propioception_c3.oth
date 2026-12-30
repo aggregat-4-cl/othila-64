@@ -1,0 +1,27 @@
+// Hito 4 — Propiocepción y seguridad en Clúster 3.
+// Sella la página de pesos, evalúa la red densa .i4 sobre telemetría y,
+// si el kernel detecta un pico (decision.exceeds), aísla la página 16
+// y notifica a C0 por NoC. Ejecutar con --inject-anomaly para forzar el pico.
+#![cluster(3)]
+
+use prelude::neural_blocks;
+
+#[sram(RO_WEIGHTS, align = 64)]
+static W: Tensor<i4, 64, 64> = fill(1);
+
+fn main() {
+    // Sellar la página 1 (0x00010000) que contiene los pesos RO.
+    mmu::seal(0x00010000);
+
+    let x = hw::telem_read();
+    let y = dense_i4(W, x);
+
+    // Kernel de decisión: si max|y| > 5 se dispara la respuesta de seguridad.
+    when decision.exceeds(5) {
+        // Aislar la página 16 (0x00100000) en cuarentena total.
+        mmu::seal(0x00100000, 2);
+        noc::send(C0, y, 0x33);
+        noc::wait();
+    }
+    return;
+}

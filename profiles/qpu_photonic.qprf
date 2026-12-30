@@ -1,0 +1,10 @@
+# Nodo QPU fotónico con fusión por medición y pipeline de flujo.
+name=qpu_photonic
+substrate=photonic
+mobility=stream_pipeline
+COHERENCE_NS=2200
+GATE_NS=35
+READOUT_NS=60
+TOPO_NS=90
+MAX_QUBITS=8
+NATIVE=RZ,H,CZ

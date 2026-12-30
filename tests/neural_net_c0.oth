@@ -1,0 +1,27 @@
+// Hito 4 — Red neuronal Othila 64 en Clúster 0.
+// MLP de dos capas cuantizadas .i4 con epílogos fusionados y salida por NoC.
+// Compila y ejecuta con el perfil por defecto silicon_gen9.
+#![cluster(0)]
+
+use prelude::neural_blocks;
+
+// Pesos .i4 de las dos capas en la región RO_WEIGHTS (2 x 2048 B).
+#[sram(RO_WEIGHTS, align = 64)]
+static W1: Tensor<i4, 64, 64> = fill(1);
+
+#[sram(RO_WEIGHTS, align = 64)]
+static W2: Tensor<i4, 64, 64> = fill(1);
+
+fn main() {
+    // Entrada .i4 de 64x64 desde telemetría (2048 B -> tload.i4).
+    let x = hw::telem_read();
+
+    // MLP fusionado: h = rms_norm(relu(W1 @ x)); y = relu(W2 @ h)
+    // cada capa es un único sys.fused.i4 (68 ciclos).
+    let y = mlp_i4_2layer(W1, x, W2);
+
+    // Salida por NoC hacia el clúster C1 con etiqueta de trama.
+    noc::send(C1, y, 0x21);
+    noc::wait();
+    return;
+}

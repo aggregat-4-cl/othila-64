@@ -1,0 +1,57 @@
+{
+  "name": "othila-64-hipatia-toolchain",
+  "displayName": "Othila 64 & Hipatia Toolchain Support",
+  "description": "Soporte oficial para Othila 64 (.oth), Othila ISA (.hisa), Othila Image (.himg) y Othila Profile (.qprf) con la suite de compiladores Hipatia (Hipatia 64, Hipatia ASM, Hipatia Brick y Hipatia LSP).",
+  "version": "2.0.0",
+  "publisher": "Aggregat 4 - Chile",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Snippets"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "othila-64",
+        "aliases": [
+          "Othila 64",
+          "Othila-64",
+          "Hipatia Toolchain",
+          "Othila ISA",
+          "Othila Profile"
+        ],
+        "extensions": [
+          ".oth",
+          ".hisa",
+          ".himg",
+          ".qprf",
+          ".holle",
+          ".qdrv"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "othila-64",
+        "scopeName": "source.othila-64",
+        "path": "./syntaxes/holle-isa.tmLanguage.json"
+      }
+    ],
+    "configurationDefaults": {
+      "files.associations": {
+        "*.oth": "othila-64",
+        "*.hisa": "othila-64",
+        "*.himg": "othila-64",
+        "*.qprf": "othila-64",
+        "*.qdrv": "othila-64",
+        "*.holle": "othila-64"
+      }
+    }
+  },
+  "author": "Aggregat 4 - Chile"
+}

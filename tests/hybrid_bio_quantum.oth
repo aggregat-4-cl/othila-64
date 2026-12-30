@@ -1,0 +1,38 @@
+// Hito 4 — Carga híbrida biología/geometría/cuántica en Clúster 0.
+// Reutiliza las plantillas geo_quantum (sin reservar SRAM ni código hasta
+// invocarlas): FFT de síndrome QEC, rotación CORDIC de Bloch, norma y
+// distancia geométrica, producto vectorial, alineamiento biológico y
+// energía potencial cuadrática. Compatible con el perfil silicon_gen9.
+#![cluster(0)]
+
+use prelude::geo_quantum;
+
+#[sram(RO_WEIGHTS, align = 64)]
+static A: Tensor<i4, 64, 64> = fill(1);
+
+#[sram(RO_WEIGHTS, align = 64)]
+static B: Tensor<i4, 64, 64> = fill(2);
+
+fn main() {
+    let syndrome = hw::telem_read();
+
+    // Decodificador QEC mediante FFT 64x64 (4096 ciclos).
+    let spectrum = qec_syndrome_decode(syndrome);
+
+    // Rotación de estado de Bloch con CORDIC complejo (64 ciclos).
+    let rotated = bloch_rotate(spectrum, 1571);
+
+    // Geometría y energía: norma, distancia, cruz y forma cuadrática.
+    let norm = bloch_norm(rotated);
+    let dist = bloch_distance(norm, norm);
+    let cross = vector_cross(A, B);
+    let energy = potential_quadratic(A, B);
+
+    // Biología: alineamiento de dos secuencias .i4 (2048 ciclos).
+    let aligned = bio::align(A, B);
+
+    // Enviar la métrica resultante por NoC a C1.
+    noc::send(C1, dist, 0x44);
+    noc::wait();
+    return;
+}

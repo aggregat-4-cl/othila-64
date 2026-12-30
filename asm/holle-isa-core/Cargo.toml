@@ -1,0 +1,9 @@
+[package]
+name = "holle-isa-core"
+version = "1.0.0"
+edition = "2021"
+authors = ["Aggregat 4 - Chile"]
+license = "MIT"
+
+[lib]
+path = "src/lib.rs"

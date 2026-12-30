@@ -1,0 +1,26 @@
+; =============================================================================
+; Hölle-ISA v1.0 (Hito 3) — boot_crystallize_topology.hisa
+; Arranque con autodescubrimiento único de BIOS_BRICK_MASK (1 ciclo),
+; cristalización de la tabla de rutas/respuestas en la página 1 (RO_TOPOLOGY),
+; sellado MMU y despacho de consulta directa sin sondeo.
+; =============================================================================
+
+.org 0x00180000
+
+_start:
+    mov R1, #1                    ; Rsel = discovery BIOS (telem.rd modo 1 ciclo)
+    telem.rd [SP0, #0], R1        ; 1 ciclo: BIOS_BRICK_MASK en 0x00000000
+    ld64 R2, [SP0, #0]            ; R2 = máscara cristalizada de piezas
+    mov SP1, #0x00010000          ; página 1: RO_TOPOLOGY
+    mov R3, #1                    ; respuesta por defecto: ACK
+    mov R4, #4                    ; destino QPU (C_QPU)
+    mov R5, #15                   ; rutas por defecto C0..C3
+    st64 [SP1, #0], R2            ; tabla[0] = topología cristalizada
+    st64 [SP1, #8], R3            ; tabla[1] = respuesta ACK
+    st64 [SP1, #16], R4           ; tabla[2] = destino QPU
+    st64 [SP1, #24], R5           ; tabla[3] = máscara de rutas
+    mov R8, #1                    ; política MMU_SEAL
+    mmu.seal [SP1, #0], R8        ; sella página 1 => RO_TOPOLOGY
+    ld64 R6, [SP1, #0]            ; consulta directa (1 ciclo, sin sondeo)
+    add R7, R6, R3                ; respuesta = tabla[0] + ACK
+    st64 [SP1, #0], R0            ; rechazo esperado: TRAP_MEMORY_FAULT

@@ -1,0 +1,32 @@
+// Plantillas de geometría compleja, energía potencial y decodificación QEC
+// para Othila 64 (Hipatia). Sin estado estático ni reservas de SRAM.
+
+// Rotación de la esfera de Bloch mediante CORDIC complejo (64 ciclos).
+fn bloch_rotate(state: Tensor<cfp16>, theta: i64) -> Tensor<cfp16> {
+    return math::cordic(state, theta);
+}
+
+// Energía potencial cuadrática v^T M v en ACC0 (512 ciclos).
+fn potential_quadratic(v: Tensor<i4>, m: Tensor<i4>) -> Acc {
+    return geo::quad(v, m);
+}
+
+// Decodificador rápido de síndrome QEC mediante FFT 64x64 (4096 ciclos).
+fn qec_syndrome_decode(syndrome: Tensor<i4>) -> Tensor<cfp16> {
+    return math::fft(syndrome);
+}
+
+// Norma pitagórica / de Bloch (128 ciclos).
+fn bloch_norm(state: Tensor<cfp16>) -> Tensor<fp8> {
+    return geo::pyth_norm(state);
+}
+
+// Producto vectorial 3D (128 ciclos).
+fn vector_cross(a: Tensor<i4>, b: Tensor<i4>) -> Tensor<fp8> {
+    return geo::vec_cross(a, b);
+}
+
+// Distancia pitagórica entre dos estados (128 ciclos).
+fn bloch_distance(a: Tensor<fp8>, b: Tensor<fp8>) -> Tensor<fp8> {
+    return geo::pyth_dist(a, b);
+}

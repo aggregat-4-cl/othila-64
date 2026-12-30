@@ -1,0 +1,13 @@
+; =============================================================================
+; Hölle-ISA v1.0 (Hito 3) — c0_priv_violation.hisa
+; El cortafuegos físico del decodificador debe disparar TRAP_PRIV_VIOLATION
+; cuando C0 intenta mmu.seal (solo C3 posee privilegio de sellado MMU).
+; =============================================================================
+
+.org 0x00180000
+
+_start:
+    mov SP1, #0x00010000          ; página 1 (destino del intento)
+    mov R8, #1                    ; política MMU_SEAL
+    mmu.seal [SP1, #0], R8        ; C0: TRAP_PRIV_VIOLATION físico
+    halt                          ; inalcanzable

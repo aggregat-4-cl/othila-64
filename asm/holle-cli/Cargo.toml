@@ -1,0 +1,9 @@
+[package]
+name = "holle-cli"
+version = "1.0.0"
+edition = "2021"
+authors = ["Aggregat 4 - Chile"]
+license = "MIT"
+
+[dependencies]
+holle-isa-core = { path = "../holle-isa-core" }

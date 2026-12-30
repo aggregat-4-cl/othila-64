@@ -1,0 +1,13 @@
+[package]
+name = "hipatia-lsp"
+version = "1.0.0"
+edition = "2021"
+authors = ["Aggregat 4 - Chile"]
+license = "MIT"
+
+[[bin]]
+name = "hipatia-lsp"
+path = "src/main.rs"
+
+[dependencies]
+holle-isa-core = { path = "../holle-isa-core" }

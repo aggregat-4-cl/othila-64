@@ -1,0 +1,9 @@
+# Perfil base del SoC: sin nodo QPU (solo CPU + datapath tensorial + NoC).
+name=silicon_gen9
+substrate=silicon
+mobility=stream_pipeline
+COHERENCE_NS=0
+GATE_NS=0
+READOUT_NS=0
+TOPO_NS=0
+MAX_QUBITS=0

@@ -1,0 +1,349 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Othila 64 & Hipatia Toolchain",
+  "scopeName": "source.othila-64",
+  "fileTypes": ["oth", "hisa", "himg", "qprf", "holle", "qdrv"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#attributes" },
+    { "include": "#strings" },
+    { "include": "#othila-decl" },
+    { "include": "#othila-control" },
+    { "include": "#othila-primitives" },
+    { "include": "#othila-builtins" },
+    { "include": "#directives" },
+    { "include": "#labels" },
+    { "include": "#rail" },
+    { "include": "#circuit-flow-box" },
+    { "include": "#qpu" },
+    { "include": "#supercalc" },
+    { "include": "#bio" },
+    { "include": "#geometry" },
+    { "include": "#tensor-system" },
+    { "include": "#scalar" },
+    { "include": "#dtypes" },
+    { "include": "#modifiers" },
+    { "include": "#registers" },
+    { "include": "#immediates" },
+    { "include": "#profile" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.semicolon.othila",
+          "match": ";.*$"
+        },
+        {
+          "name": "comment.line.double-slash.othila",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.line.hash.profile",
+          "match": "^\\s*#(?!\\!?\\[).*$"
+        },
+        {
+          "name": "comment.block.othila",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "attributes": {
+      "patterns": [
+        {
+          "name": "meta.attribute.othila",
+          "begin": "#!?\\[",
+          "beginCaptures": { "0": { "name": "punctuation.definition.attribute.begin.othila" } },
+          "end": "\\]",
+          "endCaptures": { "0": { "name": "punctuation.definition.attribute.end.othila" } },
+          "patterns": [
+            { "include": "#othila-builtins" },
+            { "include": "#strings" },
+            { "include": "#immediates" },
+            { "name": "entity.other.attribute-name.othila", "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b" }
+          ]
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.othila",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            { "name": "constant.character.escape.othila", "match": "\\\\." }
+          ]
+        }
+      ]
+    },
+    "othila-decl": {
+      "patterns": [
+        {
+          "name": "keyword.control.othila",
+          "match": "\\b(?:fn|let|const|static|use|pub|type|template|return|in|as|mut)\\b"
+        },
+        {
+          "name": "storage.modifier.attribute.othila",
+          "match": "\\b(?:cluster|sram|align|inline|template|profile|coherence)\\b(?=\\s*[=(\\]])"
+        },
+        {
+          "name": "storage.type.othila",
+          "match": "\\b(?:Tensor|Scalar|Acc|i4|i8|i16|i32|i64|u8|u16|u32|u64|fp8|t2|ci8|cfp16|bool|void|Qubit)\\b"
+        }
+      ]
+    },
+    "othila-control": {
+      "patterns": [
+        {
+          "name": "keyword.control.conditional.othila",
+          "match": "\\b(?:if|else|when|for|while|loop|match|break|continue)\\b"
+        },
+        {
+          "name": "keyword.operator.othila",
+          "match": "@|::|\\.\\.|==|!=|<=|>=|&&|\\|\\||=>|->|[+\\-*/%<>=!&|]"
+        }
+      ]
+    },
+    "othila-primitives": {
+      "patterns": [
+        {
+          "name": "support.function.primitive.tensor.othila",
+          "match": "\\b(?:relu|silu|gelu|rms_norm)\\s*(?=\\()"
+        },
+        {
+          "name": "support.function.primitive.geo.othila",
+          "match": "\\bgeo::(?:pyth_norm|pyth_dist|quad|vec_cross)\\b"
+        },
+        {
+          "name": "support.function.primitive.math.othila",
+          "match": "\\bmath::(?:fft|cordic)\\b"
+        },
+        {
+          "name": "support.function.primitive.bio.othila",
+          "match": "\\bbio::align\\b"
+        },
+        {
+          "name": "support.function.primitive.qpu.othila",
+          "match": "\\bqpu::(?:topo|gate|meas|sync)\\b"
+        },
+        {
+          "name": "support.function.primitive.system.othila",
+          "match": "\\b(?:noc::send|mmu::seal|clk::gate|hw::telem_read|hw::bios_mask)\\b"
+        }
+      ]
+    },
+    "othila-builtins": {
+      "patterns": [
+        {
+          "name": "constant.language.bool.othila",
+          "match": "\\b(?:true|false)\\b"
+        },
+        {
+          "name": "variable.language.cluster.othila",
+          "match": "\\b(?:C0|C1|C2|C3|C_QPU)\\b"
+        }
+      ]
+    },
+    "directives": {
+      "patterns": [
+        {
+          "name": "keyword.control.directive.holle-isa",
+          "match": "\\B\\.(?:org|i4row|word|qword|align|section|equ)\\b"
+        },
+        {
+          "name": "storage.type.section.holle-isa",
+          "match": "\\b(?:RO_WEIGHTS|RO_TOPOLOGY|SCRATCH)\\b"
+        }
+      ]
+    },
+    "labels": {
+      "patterns": [
+        {
+          "name": "entity.name.function.label.holle-isa",
+          "match": "^\\s*[A-Za-z_][A-Za-z0-9_.]*(?=\\s*:)"
+        },
+        {
+          "name": "punctuation.separator.label.holle-isa",
+          "match": "(?<=^\\s*[A-Za-z_][A-Za-z0-9_.]*)\\s*:"
+        }
+      ]
+    },
+    "rail": {
+      "patterns": [
+        {
+          "name": "punctuation.separator.rail.circuit-flow",
+          "match": "(?:─+|►)+"
+        }
+      ]
+    },
+    "circuit-flow-box": {
+      "patterns": [
+        {
+          "name": "meta.box.circuit-flow.holle-isa",
+          "begin": "\\[\\s*(?!(?:SP[0-7]|#)\\b)(?=(?:[A-Za-z][A-Za-z0-9_]*\\.?)+\\b)",
+          "end": "\\]",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.box.begin.circuit-flow" }
+          },
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.box.end.circuit-flow" }
+          },
+          "patterns": [
+            { "include": "#qpu" },
+            { "include": "#supercalc" },
+            { "include": "#bio" },
+            { "include": "#geometry" },
+            { "include": "#tensor-system" },
+            { "include": "#scalar" },
+            { "include": "#dtypes" },
+            { "include": "#modifiers" },
+            { "include": "#registers" },
+            { "include": "#immediates" }
+          ]
+        }
+      ]
+    },
+    "qpu": {
+      "patterns": [
+        {
+          "name": "keyword.control.qpu.holle-isa",
+          "match": "\\bqpu\\.(?:topo|gate(?:\\.(?:rx|ry|rz|h|cnot|cz|phase))?|meas|sync|contract)\\b"
+        },
+        {
+          "name": "support.type.qpu-qubit.holle-isa",
+          "match": "\\bQ[0-7]\\b"
+        },
+        {
+          "name": "constant.language.qpu-node.holle-isa",
+          "match": "\\bC_QPU\\b"
+        }
+      ]
+    },
+    "supercalc": {
+      "patterns": [
+        {
+          "name": "keyword.other.supercalc.holle-isa",
+          "match": "\\b(?:math\\.(?:fft|cordic|pde)|qpu\\.contract)\\b"
+        },
+        {
+          "name": "constant.language.supercalc-mode.holle-isa",
+          "match": "\\.(?:circ|hyp|lap|grad|norm|dist|ortho|stereo)\\b"
+        }
+      ]
+    },
+    "bio": {
+      "patterns": [
+        {
+          "name": "keyword.other.biocalc.holle-isa",
+          "match": "\\b(?:bio\\.(?:align|stoch)|math\\.pde)\\b"
+        }
+      ]
+    },
+    "geometry": {
+      "patterns": [
+        {
+          "name": "keyword.other.geometry.holle-isa",
+          "match": "\\bgeo\\.(?:pyth|vec|quad|proj)\\b"
+        },
+        {
+          "name": "constant.language.geometry-mode.holle-isa",
+          "match": "\\.(?:norm|dist|hyp|cross|wedge|quat|bloch|ortho|stereo)\\b"
+        }
+      ]
+    },
+    "tensor-system": {
+      "patterns": [
+        {
+          "name": "keyword.control.tensor.holle-isa",
+          "match": "\\b(?:dma\\.pref|tload|tstore|sys\\.mmul|sys\\.fused|sys\\.attn|sync\\.mem|sync\\.sys)\\b"
+        },
+        {
+          "name": "keyword.control.system.holle-isa",
+          "match": "\\b(?:noc\\.tx|noc\\.rx|sync\\.noc|telem\\.rd|krn\\.act\\.if|mmu\\.seal|clk\\.gate)\\b"
+        }
+      ]
+    },
+    "scalar": {
+      "patterns": [
+        {
+          "name": "keyword.control.scalar.holle-isa",
+          "match": "\\b(?:nop|mov|add|sub|cmp|jmp|beq|bne|ld64|st64|iret|halt)\\b"
+        }
+      ]
+    },
+    "dtypes": {
+      "patterns": [
+        {
+          "name": "constant.language.dtype.holle-isa",
+          "match": "\\.(?:fp8|i8|i4|t2|ci8|cfp16)\\b"
+        }
+      ]
+    },
+    "modifiers": {
+      "patterns": [
+        {
+          "name": "constant.language.epilogue.holle-isa",
+          "match": "\\.(?:relu|silu|gelu|rms|ln)\\b"
+        }
+      ]
+    },
+    "registers": {
+      "patterns": [
+        {
+          "name": "variable.language.register.scalar.holle-isa",
+          "match": "\\bR(?:[0-9]|1[0-5])\\b"
+        },
+        {
+          "name": "variable.language.register.pointer.holle-isa",
+          "match": "\\bSP[0-7]\\b"
+        },
+        {
+          "name": "variable.language.register.tensor.holle-isa",
+          "match": "\\bT[0-7]\\b"
+        },
+        {
+          "name": "variable.language.register.accumulator.holle-isa",
+          "match": "\\bACC[0-3]\\b"
+        },
+        {
+          "name": "variable.language.register.cluster.holle-isa",
+          "match": "\\bC[0-3]\\b"
+        }
+      ]
+    },
+    "immediates": {
+      "patterns": [
+        {
+          "name": "constant.numeric.hex.holle-isa",
+          "match": "\\b0[xX][0-9A-Fa-f]+\\b"
+        },
+        {
+          "name": "constant.numeric.bin.holle-isa",
+          "match": "\\b0[bB][01]+\\b"
+        },
+        {
+          "name": "constant.numeric.decimal.holle-isa",
+          "match": "(?<=\\#)-?\\b\\d+\\b|\\b\\d+\\b"
+        }
+      ]
+    },
+    "profile": {
+      "patterns": [
+        {
+          "name": "variable.other.qprf-key.othila",
+          "match": "\\b(?:name|substrate|mobility|COHERENCE_NS|GATE_NS|READOUT_NS|TOPO_NS|MAX_QUBITS|NATIVE|version|description)\\b(?=\\s*=)"
+        },
+        {
+          "name": "constant.language.qprf-value.othila",
+          "match": "\\b(?:silicon|silicon_gen9|rubidium|rubidium_tweezers|neutral_atoms|photonic|photonic_fusion|cryogenic|superconducting|dynamic_tweezers|stream_pipeline|fixed_lattice|RX|RY|RZ|H|CNOT|CZ|PHASE)\\b"
+        },
+        {
+          "name": "keyword.operator.assignment.qprf.othila",
+          "match": "="
+        }
+      ]
+    }
+  }
+}

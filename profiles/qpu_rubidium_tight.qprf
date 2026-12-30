@@ -1,0 +1,10 @@
+# Nodo QPU de átomos neutros en pinzas ópticas dinámicas.
+name=qpu_rubidium_tight
+substrate=rubidium
+mobility=dynamic_tweezers
+COHERENCE_NS=1000
+GATE_NS=120
+READOUT_NS=180
+TOPO_NS=420
+MAX_QUBITS=8
+NATIVE=RY,RZ,CZ

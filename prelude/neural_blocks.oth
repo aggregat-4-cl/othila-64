@@ -1,0 +1,22 @@
+// Plantillas neuronales Othila 64 (Hipatia). Se importan como plantillas
+// estáticas de compilación: no reservan SRAM ni generan código hasta ser
+// invocadas; las operaciones @ + relu/silu/gelu/rms_norm se fusionan en
+// sys.fused.i4 con un único producto 64x64.
+
+// Capa densa cuantizada .i4 con epílogo fusionado ReLU + RMSNorm.
+fn dense_i4(w: Tensor<i4>, x: Tensor<i4>) -> Tensor<i4> {
+    return rms_norm(relu(w @ x));
+}
+
+// Capa densa .i4 con epílogo ReLU simple.
+fn dense_relu_i4(w: Tensor<i4>, x: Tensor<i4>) -> Tensor<i4> {
+    return relu(w @ x);
+}
+
+// Perceptrón multicapa de dos capas .i4 totalmente fusionado:
+//   h = rms_norm(relu(W1 @ x))
+//   y = relu(W2 @ h)
+fn mlp_i4_2layer(w1: Tensor<i4>, x: Tensor<i4>, w2: Tensor<i4>) -> Tensor<i4> {
+    let h = rms_norm(relu(w1 @ x));
+    return relu(w2 @ h);
+}

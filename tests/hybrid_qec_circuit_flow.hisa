@@ -1,0 +1,28 @@
+; =============================================================================
+; Hölle-ISA v1.0 (Hito 2) — hybrid_qec_circuit_flow.hisa
+; Programa híbrido Clásico + Tensorial + QPU escrito en Circuit-Flow.
+;
+; Flujo (cajas [ ... ] unidas por rieles ──►):
+;   1. Inicializa punteros y configura topología QPU (qpu.topo).
+;   2. Prepara un estado de 2 qubits con H, RY, CNOT y RZ.
+;   3. Mide el síndrome (qpu.meas) y lo empaqueta en SRAM.
+;   4. Decodifica el síndrome en escalar y aplica corrección QPU condicional
+;      ANTES de cerrar la ventana coherente.
+;   5. Captura telemetría, ejecuta sys.fused.i4.relu.rms y cierra con qpu.sync
+;      dentro de COHERENCE_NS del perfil .qprf activo.
+; =============================================================================
+
+.org 0x00180000
+
+_start: [ mov SP0, #0x00040000 ] ──► [ mov SP1, #0x00080000 ]
+    [ mov R0, #0 ] ──► [ qpu.topo [SP0, #0], R0 ]
+    [ qpu.gate.h Q0 ] ──► [ qpu.gate.ry Q1, #1571 ]
+    [ qpu.gate.cnot Q0, Q1 ] ──► [ qpu.gate.rz Q1, #500 ]
+    [ mov R1, #3 ] ──► [ qpu.meas T4, R1 ]
+    [ tstore.i4 [SP0, #0], T4 ] ──► [ ld64 R2, [SP0, #0] ]
+    [ cmp R2, #0 ] ──► [ beq no_corr ]
+    [ qpu.gate.rx Q1, #350 ] ──► [ qpu.gate.rz Q0, #100 ]
+no_corr:
+    [ telem.rd [SP1, #0x1000], R0 ] ──► [ tload.i4 T0, [SP1, #0x1000] ]
+    [ sys.fused.i4.relu.rms T3, T0, T4 ]
+    [ qpu.sync ] ──► [ halt ]
